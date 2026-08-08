@@ -1,0 +1,1 @@
+export default function ProductListingPage(){return <h1>Products</h1>}
