@@ -1,21 +1,11 @@
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
+import { Badge, IconButton } from "@mui/material";
+import { Link } from "react-router-dom";
+import { useWishlist } from "../../features/wishlist/useWishlist";
 
-import {
-  Badge,
-  IconButton,
-} from "@mui/material";
-
-const Wishlist = () => {
-  return (
-    <IconButton color="inherit">
-      <Badge
-        badgeContent={2}
-        color="secondary"
-      >
-        <FavoriteBorderIcon />
-      </Badge>
-    </IconButton>
-  );
-};
-
-export default Wishlist;
+export default function Wishlist() {
+  const { ids } = useWishlist();
+  return <IconButton component={Link} to="/wishlist" color="inherit" aria-label={`Wishlist, ${ids.length} saved items`}>
+    <Badge badgeContent={ids.length} color="secondary"><FavoriteBorderIcon /></Badge>
+  </IconButton>;
+}

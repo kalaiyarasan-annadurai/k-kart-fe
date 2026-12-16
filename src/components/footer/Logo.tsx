@@ -16,13 +16,13 @@ const Logo = () => {
           display: "flex",
           alignItems: "center",
           gap: 1,
-          minWidth: 140,
+          minWidth: { xs: 38, sm: 140 },
         }}
       >
         <ShoppingBagIcon
           sx={{
             color: "secondary.main",
-            fontSize: 34,
+            fontSize: { xs: 30, sm: 34 },
           }}
         />
 
@@ -32,6 +32,7 @@ const Logo = () => {
             sx={{
               fontWeight: 800,
               color: "white",
+              fontSize: { xs: 18, sm: 24 },
             }}
           >
             K-Kart
@@ -41,6 +42,7 @@ const Logo = () => {
             variant="caption"
             sx={{
               color: "#FFE082",
+              display: { xs: "none", sm: "block" },
             }}
           >
             Explore Plus

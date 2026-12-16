@@ -151,7 +151,7 @@ const ResponsiveMobileDrawer: React.FC<
 
         <ListItemButton
           onClick={() =>
-            handleNavigate("/profile")
+            handleNavigate("/account")
           }
         >
           <ListItemIcon>
