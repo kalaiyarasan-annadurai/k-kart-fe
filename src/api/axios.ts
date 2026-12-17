@@ -21,3 +21,6 @@ export const updateAccount=async(profile:{fullName:string;phone:string})=>(await
 export interface Order {id:number;orderNumber:string;status:string;totalAmount:number;totalItems:number;items:{productId:number;productName:string;quantity:number;unitPrice:number;totalPrice:number}[];createdAt:string;shippingAddress:string;}
 export const createOrder=async(items:{productId:number;quantity:number}[],shippingAddress:string)=>(await api.post<Order>("/api/v1/orders",{items,shippingAddress})).data;
 export const getMyOrders=async()=>(await api.get<Order[]>("/api/v1/orders/mine")).data;
+
+export interface AssistantResponse { answer:string; products:Product[]; }
+export const askAssistant=async(message:string)=>(await api.post<AssistantResponse>("/api/v1/assistant/chat",{message})).data;

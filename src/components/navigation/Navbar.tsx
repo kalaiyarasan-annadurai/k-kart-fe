@@ -19,7 +19,7 @@ export default function Navbar() {
                 <Cart />
             </Toolbar>
             <Box sx={{ bgcolor: "#fff", color: "#172337", display: "flex", justifyContent: "center", gap: { xs: 0.5, md: 4 }, px: 1, overflowX: "auto", borderBottom: "1px solid #e8ebef", scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" } }}>
-                {[["For you", "/"], ["Mobiles", "/products?category=MOBILE"], ["Electronics", "/products?category=ELECTRONICS"], ["Fashion", "/products?category=MEN_FASHION"], ["Home", "/products?category=HOME_KITCHEN"], ["Deals", "/products"]].map(([label, to]) => (
+                {[["For you", "/"], ["Mobiles", "/products?category=MOBILE"], ["Electronics", "/products?category=ELECTRONICS"], ["Fashion", "/products?category=MEN_FASHION"], ["Home", "/products?category=HOME_KITCHEN"], ["Deals", "/products"], ["Shopping assistant", "/assistant"]].map(([label, to]) => (
                     <Button key={label} component={Link} to={to} color="inherit" sx={{ flex: "0 0 auto", minHeight: 44, px: { xs: 1.2, md: 2 }, borderRadius: 0, fontSize: 14, fontWeight: 650, whiteSpace: "nowrap", "&:hover": { color: "primary.main", bgcolor: "transparent" } }}>{label}</Button>
                 ))}
             </Box>
