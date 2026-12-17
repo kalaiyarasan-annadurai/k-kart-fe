@@ -10,6 +10,7 @@ const AuthPage = lazy(() => import("../features/account/AuthPage"));
 const AccountPage = lazy(() => import("../features/account/AccountPage"));
 const OrdersPage = lazy(() => import("../features/account/OrdersPage"));
 const AdminProductsPage = lazy(() => import("../features/products/pages/AdminProductsPage"));
+const AdminOrdersPage = lazy(() => import("../features/products/pages/AdminOrdersPage"));
 const WishlistPage = lazy(() => import("../features/wishlist/WishlistPage"));
 const AssistantPage = lazy(() => import("../features/assistant/AssistantPage"));
 
@@ -29,6 +30,7 @@ export default function AppRoutes() {
         <Route path="/account" element={<AccountPage />} />
         <Route path="/orders" element={<OrdersPage />} />
         <Route path="/admin/products" element={<AdminProductsPage />} />
+        <Route path="/admin/orders" element={<AdminOrdersPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Suspense>

@@ -5,6 +5,7 @@ import Logo from '../footer/Logo';
 import SearchBar from './SearchBar';
 import DeliveryLocation from './DeliveryLocation';
 import ProfileMenu from './ProfileMenu';
+import NotificationsBell from './NotificationsBell';
 import Wishlist from './Wishlist';
 import Cart from './Cart';
 export default function Navbar() {
@@ -15,6 +16,7 @@ export default function Navbar() {
                 <SearchBar />
                 <DeliveryLocation />
                 <ProfileMenu />
+                <NotificationsBell />
                 <Wishlist />
                 <Cart />
             </Toolbar>

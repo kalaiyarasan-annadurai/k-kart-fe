@@ -5,7 +5,9 @@ api.interceptors.request.use(config => {
   const path = config.url ?? "";
   const method = config.method?.toLowerCase();
   const publicAuth = /^\/api\/(?:users\/auth|v1\/auth)\/(?:login|register)$/.test(path);
-  const publicCatalog = method === "get" && /^\/api\/v1\/products(?:\/|$)/.test(path);
+  const publicCatalog = method === "get"
+    && /^\/api\/v1\/products(?:\/|$)/.test(path)
+    && !/^\/api\/v1\/products\/(?:reviews\/mine|\d+\/reviews\/eligibility)(?:\/|$)/.test(path);
   if (token && !publicAuth && !publicCatalog) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });

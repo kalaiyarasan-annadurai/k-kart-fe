@@ -20,4 +20,19 @@ describe("ProductListingPage", () => {
     render(<MemoryRouter initialEntries={["/products?category=mobiles"]}><ProductListingPage /></MemoryRouter>);
     await waitFor(() => expect(mocks.getProducts).toHaveBeenCalledWith({ q: undefined, category: "MOBILE", page: 0, size: 12 }));
   });
+
+  it("applies sort, price bounds, and in-stock filter from URL params", async () => {
+    render(<MemoryRouter initialEntries={["/products?sort=price&direction=asc&minPrice=500&maxPrice=2500&inStock=true"]}><ProductListingPage /></MemoryRouter>);
+    await waitFor(() => expect(mocks.getProducts).toHaveBeenCalledWith({
+      q: undefined,
+      category: undefined,
+      sort: "price",
+      direction: "asc",
+      minPrice: 500,
+      maxPrice: 2500,
+      inStock: true,
+      page: 0,
+      size: 12,
+    }));
+  });
 });

@@ -24,3 +24,4 @@ export async function getCart(): Promise<Cart> { return (await api.get<Cart>(car
 export async function addToCart(productId: number, quantity = 1): Promise<Cart> { return notifyCartChanged((await api.post<Cart>(`${cartUrl()}/items`, { productId, quantity })).data); }
 export async function updateCartItem(productId: number, quantity: number): Promise<Cart> { return notifyCartChanged((await api.patch<Cart>(`${cartUrl()}/items/${productId}`, { quantity })).data); }
 export async function removeCartItem(productId: number): Promise<Cart> { return notifyCartChanged((await api.delete<Cart>(`${cartUrl()}/items/${productId}`)).data); }
+export async function clearCart(): Promise<Cart> { return notifyCartChanged((await api.delete<Cart>(cartUrl())).data); }

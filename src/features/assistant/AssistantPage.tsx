@@ -34,7 +34,7 @@ import {
   type AssistantResponse,
   type DeliveryAddress,
 } from "../../api/axios";
-import { addToCart, getCart, removeCartItem, updateCartItem, type Cart } from "../../api/cart";
+import { addToCart, clearCart, getCart, removeCartItem, updateCartItem, type Cart } from "../../api/cart";
 import { addWishlistItem, getWishlist, notifyWishlistChanged } from "../../api/wishlist";
 
 type ChatMessage = {
@@ -238,9 +238,14 @@ export default function AssistantPage() {
     setActionBusy(true);
     try {
       const order = await createOrder(action.cart.items.map((item) => ({ productId: item.productId, quantity: item.quantity })), formatAddress(delivery));
-      const cleanup = await Promise.allSettled(action.cart.items.map((item) => removeCartItem(item.productId)));
+      let cartCleared = true;
+      try {
+        await clearCart();
+      } catch {
+        cartCleared = false;
+      }
       setPendingAction(null);
-      appendAssistant(`Your order ${order.orderNumber} has been placed. Status: ${order.status}. ${order.totalItems} product units · ${money(order.totalAmount)}.${cleanup.some((result) => result.status === "rejected") ? " The cart may still show some items; check your cart before trying checkout again." : ""}`);
+      appendAssistant(`Your order ${order.orderNumber} has been placed. Status: ${order.status}. ${order.totalItems} product units · ${money(order.totalAmount)}.${cartCleared ? "" : " The cart may still show some items; check your cart before trying checkout again."}`);
     } catch (cause) {
       const message = (cause as { response?: { data?: { message?: string } } })?.response?.data?.message;
       setError(message || "The order could not be placed. Check stock and try again.");

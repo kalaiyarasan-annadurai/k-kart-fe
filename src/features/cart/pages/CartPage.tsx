@@ -20,7 +20,10 @@ export default function CartPage() {
   const changeQuantity = async (productId: number, quantity: number) => {
     setBusyProduct(productId); setError("");
     try { setCart(quantity < 1 ? await removeCartItem(productId) : await updateCartItem(productId, quantity)); }
-    catch (e) { setError(e instanceof Error ? e.message : "Could not update the cart."); }
+    catch (e) {
+      const apiMessage = (e as { response?: { data?: { message?: string } } }).response?.data?.message;
+      setError(apiMessage || (e instanceof Error ? e.message : "Could not update the cart."));
+    }
     finally { setBusyProduct(null); }
   };
 
